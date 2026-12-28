@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="description" content="Choose what to show and when access ends. Try Swap Results with fictional STI test records.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Swap Results</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./landing.css">
+
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="site-header site-width">
+    <a class="wordmark" href="./index.html"><img src="./mark.svg" alt="" width="64" height="64">Swap Results</a>
+    <nav aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a class="nav-pill" href="#for-labs">For labs</a>
+    </nav>
+  </header>
+  <main class="site-width">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Want to swap <em>results?</em></h1>
+        <p>Share STI test results privately.<br>Choose what to show and when access ends.</p>
+        <a class="primary hero-cta" href="https://swap-results-demo.sergei-v-alexeev.workers.dev/wallet.html">Try the demo
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="2.2"/></svg>
+        </a>
+        <small>Fictional records only ? Invitation required</small>
+      </div>
+      <div class="hero-device">
+        <svg class="mint-loop" viewBox="0 0 800 640" aria-hidden="true">
+          <defs><linearGradient id="loop-color" x2="1" y2="1"><stop stop-color="#a6edb8"/><stop offset="1" stop-color="#92e6b0"/></linearGradient></defs>
+          <ellipse cx="400" cy="320" rx="411" ry="171" transform="rotate(-34 400 320)" fill="none" stroke="url(#loop-color)" stroke-width="70"/>
+        </svg>
+        <section class="phone" aria-label="Interactive demo record">
+          <div class="phone-screen">
+            <div class="phone-status" aria-hidden="true">
+              <span>9:41</span><span class="phone-island"></span>
+              <svg viewBox="0 0 65 15" fill="currentColor">
+                <path d="M1 10h3v4H1zm5-3h3v7H6zm5-3h3v10h-3zm5-3h3v13h-3z"/>
+                <path d="M24 5a11 11 0 0 1 15 0m-12 3a7 7 0 0 1 9 0m-6 3a2.5 2.5 0 0 1 3 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <rect x="45" y="3" width="17" height="9" rx="2" fill="none" stroke="currentColor" opacity=".55"/><rect x="46.5" y="4.5" width="14" height="6" rx="1"/><path d="M63 6h1v3h-1z"/>
+              </svg>
+            </div>
+            <img class="phone-mark" src="./mark.svg" alt="" width="38" height="38">
+            <div id="phone-setup">
+              <svg class="phone-art" viewBox="0 0 174 177" aria-hidden="true">
+                <rect x="22" y="34" width="120" height="118" rx="19" fill="#d1ebd4" transform="rotate(-7 82 93)"/>
+                <path d="m44 66 73-5M45 87l52-4m-51 25 33-3" stroke="#85bf9a" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="124" cy="128" r="33" fill="#ceead1" stroke="#faf6ef" stroke-width="1.5"/>
+                <path d="m118 128 13-13a9 9 0 0 1 13 13l-7 7m-7-7-13 13a9 9 0 0 1-13-13l7-7" transform="translate(15 15) scale(.88)" stroke="#073920" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="m135 18 4-12m8 20 10-10m-3 21 13-3" stroke="#073920" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <h2>Demo record</h2>
+              <fieldset>
+                <legend>What to share</legend>
+                <label><input type="radio" name="demo-mode" value="performed" checked> Tests only</label>
+                <label><input type="radio" name="demo-mode" value="full"> Full results</label>
+              </fieldset>
+              <label class="phone-expiry">
+                <span>Link expires in</span>
+                <select id="demo-lifetime" aria-label="Link lifetime">
+                  <option value="5">5 minutes</option>
+                  <option value="15">15 minutes</option>
+                  <option value="30">30 minutes</option>
+                </select>
+              </label>
+              <button class="primary phone-button" id="phone-preview-button" type="button" disabled>Preview</button>
+            </div>
+            <div class="phone-preview" id="phone-preview" hidden>
+              <p class="phone-kicker">Fictional record</p>
+              <h2 id="phone-preview-title" tabindex="-1"></h2>
+              <ul class="phone-results">
+                <li><strong>Chlamydia</strong><span>Urine sample</span><span class="demo-outcome">Not detected</span></li>
+                <li><strong>Gonorrhoea</strong><span>Urine sample</span><span class="demo-outcome">Not detected</span></li>
+              </ul>
+              <p id="phone-preview-expiry"></p>
+              <button class="secondary phone-button" id="phone-back" type="button">Back to options</button>
+              <a class="primary phone-button" href="https://swap-results-demo.sergei-v-alexeev.workers.dev/wallet.html">Try the demo</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="steps" id="how-it-works" aria-label="How it works">
+      <ol>
+        <li><h2><span aria-hidden="true">01</span> Choose</h2><p>Pick a fictional record. Share which tests were performed or include the full results.</p></li>
+        <li><h2><span aria-hidden="true">02</span> Share</h2><p>Check the preview, choose when the link expires and confirm. Copy the link or show the QR code.</p></li>
+        <li><h2><span aria-hidden="true">03</span> Verify</h2><p>The recipient taps Reveal. The demo checks access and verifies the record’s signature.</p></li>
+      </ol>
+    </section>
+
+    <div class="site-sections">
+      <section class="panel" id="privacy">
+        <h2>Privacy</h2>
+        <p>You decide which details to share and how long the link stays open. You can revoke an active link from your wallet.</p>
+        <p>Anyone with the link can forward it. Expiry and revocation leave screenshots and saved copies intact.</p>
+      </section>
+      <section class="panel" id="for-labs">
+        <h2>For labs</h2>
+        <p>Explore how a recipient can verify a signed test record. The demo uses fictional records and fictional issuers.</p>
+        <a href="https://swap-results-demo.sergei-v-alexeev.workers.dev/wallet.html">Try the demo <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="panel install">
+        <h2>Add to iPhone</h2>
+        <ol>
+          <li>Tap <strong>Try the demo</strong>. On the wallet page in Safari, tap <strong>Share</strong>.</li>
+          <li>Tap <strong>Add to Home Screen</strong>.</li>
+          <li>Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li>
+        </ol>
+        <p>Open Swap Results from your Home Screen. The wallet needs an internet connection.</p>
+      </section>
+    </div>
+    <footer class="site-footer"><span>Swap Results</span> <span>Fictional records for demonstration only.</span></footer>
+  </main>
+</body>
+</html>

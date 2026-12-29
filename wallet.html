@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://swap-results-demo.sergei-v-alexeev.workers.dev; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <title>Swap Results · Your wallet</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <script type="module" src="./holder.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="./"><img src="./mark.svg" alt="" width="40" height="40">Swap Results</a>
+      <p class="demo">Fictional demo</p>
+    </header>
+    <section class="intro">
+      <h1>Your wallet</h1>
+      <p>Choose a pathology document to share for a limited time.</p>
+    </section>
+    <p id="wallet-status" class="feedback" role="status">Opening your private wallet…</p>
+    <form id="unlock" class="panel" hidden>
+  <h2>Private demo</h2><p>Use your invitation code to open the fictional records. Everyone with this code can view and revoke all active links. Give the second phone only a share link or QR code.</p>
+  <label for="pass">Demo code</label><input type="password" id="pass" spellcheck="false" autocomplete="off" autocapitalize="none" required maxlength="64">
+  <button class="primary">Open wallet</button>
+  <p class="note">On iPhone, open this page in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown. Enter the code in the installed app.</p>
+</form>
+<div class="wallet" id="wallet" hidden>
+      <button id="lock" type="button" class="secondary">Lock wallet</button><form class="share-layout" id="share-form">
+       <section class="panel controls" aria-labelledby="share-title">
+        <h2 id="share-title">Share a document</h2>
+        <label for="issuer">Record</label>
+        <select id="issuer" name="issuer"></select>
+        <fieldset>
+          <legend>What to share</legend>
+          <label class="option"><input type="radio" name="mode" value="performed" checked>
+            <span><strong>Tests performed</strong><small>Test names and sites, with outcomes omitted.</small></span>
+          </label>
+          <label class="option"><input type="radio" name="mode" value="full">
+            <span><strong>Full results</strong><small>Includes the issuer’s outcome wording.</small></span>
+          </label>
+        </fieldset>
+        <label for="lifetime">Link lifetime</label>
+        <select id="lifetime" name="lifetime"></select>
+       </section>
+       <section class="panel preview" aria-label="Document preview">
+        <p class="section-label">Document preview</p>
+        <div id="preview"></div>
+       </section>
+       <section class="panel confirm" aria-label="Confirm sharing">
+        <p class="note" id="consent-note">Anyone with the link can forward it. Test names, sites and dates can reveal sensitive context. Revoking access leaves clipboard copies, screenshots and saved copies intact.</p>
+        <label class="consent"><input type="checkbox" id="consent" required aria-describedby="consent-note">
+          <span>I agree to share the document shown in the preview.</span>
+        </label>
+        <button type="submit" class="primary" id="create">Create share link</button>
+        <p id="share-status" class="feedback" role="status"></p>
+       </section>
+      </form>
+      <section class="panel links" id="links" aria-labelledby="links-title" hidden>
+        <h2 id="links-title">Active links</h2>
+        <ul id="link-list"></ul>
+        <p id="link-status" class="feedback" role="status"></p>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to open the private wallet.</p></noscript>
+    <footer>Fictional records for demonstration only.</footer>
+  </main>
+</body>
+</html>

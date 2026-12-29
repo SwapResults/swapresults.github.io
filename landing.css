@@ -243,3 +243,5 @@
 }
 
 html,body{overflow-x:clip}
+
+.install-link{display:inline-block;margin-top:1em;font-size:1rem;text-underline-offset:.24em;font-weight:600;color:var(--accent)}

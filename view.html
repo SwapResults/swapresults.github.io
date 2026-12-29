@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://swap-results-demo.sergei-v-alexeev.workers.dev; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <title>Swap Results · Shared document</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./recipient.js"></script>
+</head>
+<body>
+  <main class="shell recipient">
+    <header class="masthead">
+      <a class="wordmark" href="./"><img src="./mark.svg" alt="" width="40" height="40">Swap Results</a>
+      <p class="demo">Fictional demo</p>
+    </header>
+    <section class="intro">
+      <h1>Shared document</h1>
+      <p>Someone shared a fictional pathology document with you.</p>
+    </section>
+    <section class="panel recipient-panel" aria-label="Document access">
+      <p class="note">Select Reveal to load the document. Details clear when you leave this view or lose access. After a refresh, open the original link again.</p>
+      <div class="actions">
+        <button class="primary" id="reveal" type="button" disabled>Reveal</button>
+        <button class="secondary" id="hide" type="button" hidden>Hide details</button>
+      </div>
+      <p class="feedback" id="status" role="status"></p>
+      <div id="details" hidden tabindex="-1"></div>
+      <noscript><p>Enable JavaScript to reveal and verify shared details.</p></noscript>
+    </section>
+    <footer>Fictional records for demonstration only.</footer>
+  </main>
+</body>
+</html>

@@ -19,15 +19,19 @@ export function issuerKeys(signal) {
 export async function post(path, body, { credentials = 'omit', signal = AbortSignal.timeout(4_000) } = {}) {
   const headers={'Content-Type':'application/json'};
   if(path.startsWith('holder/')){
-    if(!session)throw Error('Locked');
+    if(!session){
+      try{session=sessionStorage.getItem('swap-demo-v1')||''}catch{}
+      if(!/^[a-zA-Z0-9_-]{43}$/.test(session)){
+        session=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('/','_').replaceAll('+','-').slice(0,43);
+        try{sessionStorage.setItem('swap-demo-v1',session)}catch{}
+      }
+    }
     headers.Authorization='Bearer '+session;
   }
   const result=await request('/api/' + path, {
     method: 'POST', referrerPolicy: 'strict-origin', headers,
     credentials:'omit', signal, body: JSON.stringify(body),
   });
-  if(path==='session')session=result.session;
-  if(path==='holder/lock')session='';
   return result;
 }
 

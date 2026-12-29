@@ -3,7 +3,7 @@
   "name": "Swap Results",
   "short_name": "Swap Results",
   "description": "A wallet for sharing fictional STI test records.",
-  "start_url": "./wallet.html",
+  "start_url": "./wallet.html?v=guest1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#faf6ef",

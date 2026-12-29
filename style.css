@@ -168,7 +168,6 @@ footer { padding-block: 1.5rem 2rem; color: var(--muted); font-size: .8rem; }
   .confirm { grid-column: 1; }
 }
 
-#unlock {max-width: 34rem; margin:auto}
-#pass {display:block;width:100%;font:inherit;border:1px solid var(--field-line);border-radius:12px;padding:.8rem;margin: .5rem 0 1rem;}
 #lock{margin-bottom:1rem}
 [hidden]{display:none!important}
+.actions a.secondary{display:inline-flex;align-items:center;text-decoration:none;justify-content:center}

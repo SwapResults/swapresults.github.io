@@ -1,4 +1,4 @@
-import { element, formatExpiry, issuerKeys, modes, post, renderDocument, takeFragment } from './client.js';
+import { element, formatExpiry, issuerKeys, modes, post, renderDocument, takeFragment } from './client.js?v=guest1';
 import { verifyDocument } from './verifier.js';
 
 import QR from './qr.js';
@@ -69,7 +69,11 @@ function addLink(link) {
   drawQr(qr, canvas);
   details.append(element('summary', 'Show QR code'), canvas,
     element('p', 'On the other phone, open Camera, point it at this code and tap the link that appears.', 'note'));
-  actions.append(copy, revoke);
+  const view=element('a','View as recipient','secondary');
+  view.href=url;
+  view.target='_blank';
+  view.rel='noopener noreferrer';
+  actions.append(view,copy,revoke);
   item.append(title, expiry, actions, manual, details);
   list.prepend(item);
   links.hidden = false;
@@ -163,28 +167,10 @@ form.addEventListener('submit', async event => {
 });
 
 document.querySelector('#links-title').tabIndex = -1;
-const unlock=document.querySelector('#unlock');
-const pass=document.querySelector('#pass');
-unlock.onsubmit=async event=>{
-  event.preventDefault();
-  const submit=unlock.querySelector('button');
-  submit.disabled=true;
-  try{
-    await post('session',{pass:pass.value.trim().toLowerCase()},{credentials:'same-origin'});
-    pass.value="";
-    await initialize();
-    unlock.hidden=true;
-  }catch{
-    walletStatus.textContent='Unable to open the demo. Check the code and your connection.';
-    submit.disabled=false;
-  }finally{pass.value=''}
-};
-document.querySelector('#lock').onclick=async()=>{
-  try{await holderPost('lock');location.reload()}catch{walletStatus.textContent='Reconnect to lock this session.'}
-};
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-function promptUnlock(){
-  walletStatus.textContent='Invitation required. Use a current browser with signature verification support.';
-  unlock.hidden=false;
-}
-promptUnlock();
+initialize().catch(() => {
+  walletStatus.textContent='Unable to open the sample records. Check your connection and try again. ';
+  const retry=element('button','Retry','secondary');
+  retry.onclick=()=>location.reload();
+  walletStatus.append(retry);
+});
